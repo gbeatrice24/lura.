@@ -12,14 +12,16 @@
       <div class="w-full max-w-2xl mt-10">
         <div
           v-if="dailyPrompt"
-          class="mb-8 p-6 flex items-baseline gap-3 borde"
+          class="mb-8 p-2 px-5 w-fit bg-white/15 rounded-full backdrop-blur-sm flex items-baseline gap-3 border border-white/30 transition-all duration-300 shadow-[0_0_25px_rgba(179,209,194,0.25),inset_0_0_30px_rgba(179,209,194,0.14)]"
         >
           <p
             class="text-xs font-bold tracking-widest uppercase opacity-70 shrink-0"
           >
             today's topic:
           </p>
-          <p class="text-xl italic text-white">{{ dailyPrompt }}</p>
+          <p class="text-lg italic font-light font-serif text-white/80">
+            {{ dailyPrompt }}
+          </p>
         </div>
         <div
           v-else
@@ -35,11 +37,21 @@
           class="w-full h-16 mb-4 rounded-2xl bg-white text-darkgreen1 text-xl px-6 outline-none font-semibold placeholder:font-normal"
         /> -->
 
-        <textarea
-          v-model="confession"
-          placeholder="what have you been carrying with you?"
-          class="w-full h-60 rounded-2xl text-gray-200 italic text-xl p-6 resize-none outline-none border border-white/10 bg-[radial-gradient(ellipse_at_top,rgba(179,209,194,0.12),rgba(255,255,255,0.03)_70%)] shadow-[inset_0_0_20px_rgba(179,209,194,0.06)] transition-all duration-300 focus:border-pastelgreen/50 focus:shadow-[0_0_25px_rgba(179,209,194,0.25),inset_0_0_30px_rgba(179,209,194,0.14)]"
-        />
+        <div
+          class="w-full h-90 flex flex-col rounded-2xl border border-white/10 bg-[radial-gradient(ellipse_at_top,rgba(179,209,194,0.12),rgba(255,255,255,0.03)_70%)] shadow-[inset_0_0_20px_rgba(179,209,194,0.06)] transition-all duration-300 focus-within:border-pastelgreen/50 focus-within:shadow-[0_0_25px_rgba(179,209,194,0.25),inset_0_0_30px_rgba(179,209,194,0.14)]"
+        >
+          <textarea
+            v-model="confession"
+            placeholder="what have you been carrying with you?"
+            class="w-full flex-1 bg-transparent text-gray-200 italic text-xl font-serif p-6 resize-none outline-none"
+          />
+
+          <div
+            class="mx-6 py-3 border-t border-white/10 flex justify-end text-xs text-white/40"
+          >
+            {{ confession.length }} / 500
+          </div>
+        </div>
 
         <button
           @click="submitConfession"
