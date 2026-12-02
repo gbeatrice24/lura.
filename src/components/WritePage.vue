@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-pastelgreen text-white">
+  <div class="min-h-screen bg-[#070b09] text-white">
     <div
       class="min-h-screen flex flex-col items-center px-6 py-12 opacity-0 transition-opacity duration-2000"
       :class="{ 'opacity-100': loaded }"
@@ -12,16 +12,14 @@
       <div class="w-full max-w-2xl mt-10">
         <div
           v-if="dailyPrompt"
-          class="mb-8 p-6 bg-white/20 rounded-2xl backdrop-blur-sm text-center border border-white/30"
+          class="mb-8 p-6 flex items-baseline gap-3 borde"
         >
           <p
-            class="text-xs font-bold tracking-widest uppercase opacity-70 mb-2"
+            class="text-xs font-bold tracking-widest uppercase opacity-70 shrink-0"
           >
-            Today's Topic
+            today's topic:
           </p>
-          <p class="text-2xl font-semibold italic text-white leading-relaxed">
-            "{{ dailyPrompt }}"
-          </p>
+          <p class="text-xl italic text-white">{{ dailyPrompt }}</p>
         </div>
         <div
           v-else
@@ -30,17 +28,17 @@
           <p class="text-lg opacity-50">loading today's prompt...</p>
         </div>
 
-        <input
+        <!-- <input
           v-model="title"
           type="text"
           placeholder="title your confession..."
           class="w-full h-16 mb-4 rounded-2xl bg-white text-darkgreen1 text-xl px-6 outline-none font-semibold placeholder:font-normal"
-        />
+        /> -->
 
         <textarea
           v-model="confession"
-          placeholder="type your confession here..."
-          class="w-full h-60 rounded-2xl bg-white text-darkgreen1 text-xl p-6 resize-none outline-none"
+          placeholder="what have you been carrying with you?"
+          class="w-full h-60 rounded-2xl text-gray-200 italic text-xl p-6 resize-none outline-none border border-white/10 bg-[radial-gradient(ellipse_at_top,rgba(179,209,194,0.12),rgba(255,255,255,0.03)_70%)] shadow-[inset_0_0_20px_rgba(179,209,194,0.06)] transition-all duration-300 focus:border-pastelgreen/50 focus:shadow-[0_0_25px_rgba(179,209,194,0.25),inset_0_0_30px_rgba(179,209,194,0.14)]"
         />
 
         <button
