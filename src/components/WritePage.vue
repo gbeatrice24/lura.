@@ -53,13 +53,22 @@
           </div>
         </div>
 
-        <button
-          @click="submitConfession"
-          class="mt-6 w-full h-[64px] bg-white text-darkgreen1 text-2xl font-semibold rounded-full disabled:opacity-50"
-          :disabled="!confession.trim() || isSubmitting"
-        >
-          {{ isSubmitting ? "submitting..." : "submit confession" }}
-        </button>
+        <div class="mt-6 flex items-center justify-between">
+          <button
+            @click="goHome"
+            class="text-white/70 text-lg cursor-pointer transition duration-700 ease-out hover:text-white hover:-translate-y-1"
+          >
+            ← back home
+          </button>
+
+          <button
+            @click="submitConfession"
+            class="w-45 h-auto p-2 py-3 cursor-pointer bg-[#c0d1c9] text-black text-lg rounded-full disabled:opacity-50 transition-all duration-750 hover:drop-shadow-[0_0_20px_rgba(79,109,122,0.75)] hover:-translate-y-1"
+            :disabled="!confession.trim() || isSubmitting"
+          >
+            {{ isSubmitting ? "posting..." : "post confession" }}
+          </button>
+        </div>
 
         <p v-if="errorMessage" class="mt-3 text-center text-red-100">
           {{ errorMessage }}
@@ -67,13 +76,6 @@
         <p v-if="successMessage" class="mt-3 text-center text-white">
           {{ successMessage }}
         </p>
-
-        <button
-          @click="goHome"
-          class="mt-4 w-full text-white text-lg underline underline-offset-4"
-        >
-          back home
-        </button>
       </div>
     </div>
   </div>
