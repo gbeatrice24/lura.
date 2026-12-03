@@ -9,17 +9,35 @@
       "
     ></header>
 
-    <h1
-      @click="scrollToTop"
-      class="fixed left-6 z-50 text-[100px] font-bold leading-none origin-top-left will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-      :class="
-        isScrolled
-          ? 'top-5 translate-x-0 translate-y-0 scale-[0.36] cursor-pointer'
-          : 'top-22  translate-x-[calc(50vw-50%-1.5rem)] translate-y-[60px] scale-100'
-      "
-    >
-      lura.
-    </h1>
+    <div>
+      <h1
+        @click="scrollToTop"
+        class="fixed left-6 z-50 text-[100px] font-bold leading-none origin-top-left will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        :class="
+          isScrolled
+            ? 'top-5 translate-x-0 translate-y-0 scale-[0.36] cursor-pointer'
+            : 'top-22  translate-x-[calc(50vw-50%-1.5rem)] translate-y-[60px] scale-100'
+        "
+      >
+        lura.
+      </h1>
+
+      <button
+        @click="goToWritePage"
+        class="group fixed top-4 left-28 z-50 items-center justify-center w-10 h-10 cursor-pointer transition-all duration-800"
+        :class="
+          isScrolled
+            ? 'opacity-100'
+            : 'opacity-0 -translate-x-100 pointer-events-none'
+        "
+      >
+        <img
+          src="../assets/FeatherWriteWhite.svg"
+          class="w-8 h-auto transition-all opacity-65 duration-500 hover:opacity-100 group-hover:[filter:drop-shadow(0_0_6px_rgba(255,255,255,0.9))_drop-shadow(0_0_16px_rgba(255,255,255,0.9))]"
+        />
+      </button>
+    </div>
+
     <div
       class="relative z-10 flex flex-col items-center pt-[380px] space-y-15 opacity-0 transition-opacity duration-2000"
       :class="{ 'opacity-100': loaded }"

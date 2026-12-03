@@ -12,7 +12,7 @@
       <div class="w-full max-w-2xl mt-10">
         <div
           v-if="dailyPrompt"
-          class="mb-8 p-2 px-5 w-fit bg-white/15 rounded-full backdrop-blur-sm flex items-baseline gap-3 border border-white/30 transition-all duration-300 shadow-[0_0_25px_rgba(179,209,194,0.25),inset_0_0_30px_rgba(179,209,194,0.14)]"
+          class="mb-4 p-2 px-5 w-fit bg-white/15 rounded-full backdrop-blur-sm flex items-baseline gap-3 border border-white/30 transition-all duration-300 shadow-[0_0_25px_rgba(179,209,194,0.25),inset_0_0_30px_rgba(179,209,194,0.14)]"
         >
           <p
             class="text-xs font-bold tracking-widest uppercase opacity-70 shrink-0"
@@ -25,9 +25,11 @@
         </div>
         <div
           v-else
-          class="mb-8 p-6 bg-white/10 rounded-2xl backdrop-blur-sm text-center animate-pulse border border-white/10"
+          class="mb-4 p-2 px-5 w-fit bg-white/15 rounded-full backdrop-blur-sm flex items-baseline gap-3 border border-white/30 transition-all duration-300 shadow-[0_0_25px_rgba(179,209,194,0.25),inset_0_0_30px_rgba(179,209,194,0.14)]"
         >
-          <p class="text-lg opacity-50">loading today's prompt...</p>
+          <p class="text-lg italic font-light font-serif text-white/80">
+            loading today's prompt...
+          </p>
         </div>
 
         <!-- <input
@@ -63,7 +65,7 @@
 
           <button
             @click="submitConfession"
-            class="w-45 h-auto p-2 py-3 cursor-pointer bg-[#c0d1c9] text-black text-lg rounded-full disabled:opacity-50 transition-all duration-750 hover:drop-shadow-[0_0_20px_rgba(79,109,122,0.75)] hover:-translate-y-1"
+            class="w-45 h-auto p-2 py-3 cursor-pointer bg-[#c0d1c9] text-black text-lg rounded-full disabled:cursor-not-allowed disabled:opacity-50 transition-all duration-750 hover:drop-shadow-[0_0_20px_rgba(79,109,122,0.75)] hover:-translate-y-1"
             :disabled="!confession.trim() || isSubmitting"
           >
             {{ isSubmitting ? "posting..." : "post confession" }}
