@@ -42,7 +42,7 @@
     <p v-if="errorMessage" class="mt-4 text-red-100">{{ errorMessage }}</p>
 
     <div
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 w-full max-w-[1800px] mx-auto px-6 pt-4 pb-4 items-start"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-5xl mx-auto px-6 pt-4 pb-4 items-start"
     >
       <div
         v-for="(col, colIndex) in masonryColumns"

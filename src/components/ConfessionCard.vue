@@ -6,16 +6,18 @@
       'text-gray-200 border border-[color-mix(in_srgb,var(--glow)_28%,rgba(255,255,255,0.1))]',
       'bg-[radial-gradient(ellipse_at_top,color-mix(in_srgb,var(--glow)_35%,transparent),color-mix(in_srgb,var(--glow)_10%,rgba(255,255,255,0.04))_85%)]',
       'shadow-[inset_0_0_28px_color-mix(in_srgb,var(--glow)_18%,transparent)]',
-      'transition-[transform,box-shadow,border-color] duration-300 hover:scale-[1.02] hover:border-[color-mix(in_srgb,var(--glow)_55%,rgba(255,255,255,0.2))]',
+      'transition-all duration-300 hover:scale-[1.02] hover:border-[color-mix(in_srgb,var(--glow)_55%,rgba(255,255,255,0.2))]',
       'hover:shadow-[0_0_30px_color-mix(in_srgb,var(--glow)_35%,transparent),inset_0_0_35px_color-mix(in_srgb,var(--glow)_25%,transparent)]',
     ]"
   >
-    <h2 class="text-lg font-medium text-white leading-relaxed flex-1">
+    <h2
+      class="text-base md:text-lg lg:text-xl font-medium text-white leading-snug flex-1"
+    >
       {{ post.title }}
     </h2>
 
     <p
-      class="text-left text-sm italic font-serif text-gray-200/90 leading-relaxed flex-1 flex pb-5 pt-4"
+      class="text-left text-sm md:text-base lg:text-lg font-serif text-gray-200/90 leading-relaxed flex-1 flex pb-5 pt-4"
     >
       {{ post.content }}
     </p>
