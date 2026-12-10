@@ -7,7 +7,7 @@
         </span>
         <button
           @click="logout"
-          class="text-xs bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-full backdrop-blur-md transition"
+          class="text-xs cursor-pointer bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-full backdrop-blur-md transition"
         >
           Logout
         </button>
