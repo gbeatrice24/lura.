@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen text-white overflow-x-clip">
+  <div class="relative w-full min-h-screen text-white overflow-x-clip">
     <header
       class="fixed top-0 inset-x-0 h-20 z-40 bg-[#070b09]/60 backdrop-blur-md border-b border-[#c0d1c979] transition-all duration-500"
       :class="

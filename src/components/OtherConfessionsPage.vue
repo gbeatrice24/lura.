@@ -22,7 +22,7 @@
       </button>
     </div>
   </Teleport>
-  <div class="min-h-screen flex flex-col items-center text-white">
+  <div class="min-h-screen w-full flex flex-col items-center text-white">
     <div
       v-if="selectedEmotion"
       class="mb-8 flex items-center gap-4 bg-white/20 px-6 py-2 rounded-full backdrop-blur-md"
@@ -42,15 +42,20 @@
     <p v-if="errorMessage" class="mt-4 text-red-100">{{ errorMessage }}</p>
 
     <div
-      class="columns-1 sm:columns-2 lg:columns-3 xl:columns-5 gap-6 max-w-[1800px] mx-auto px-6 pb-4"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 w-full max-w-[1800px] mx-auto px-6 pt-4 pb-4 items-start"
     >
-      <ConfessionCard
-        v-for="post in posts"
-        :key="post.id"
-        :post="post"
-        @click="filterByEmotion(post.primaryEmotion)"
-        class="mb-6 break-inside-avoid cursor-pointer"
-      />
+      <div
+        v-for="(col, colIndex) in masonryColumns"
+        :key="colIndex"
+        class="flex flex-col gap-6"
+      >
+        <ConfessionCard
+          v-for="post in col"
+          :key="post._id || post.id"
+          :post="post"
+          @click="filterByEmotion(post.primaryEmotion)"
+        />
+      </div>
     </div>
     <div
       ref="loadMoreTrigger"
@@ -68,7 +73,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref } from "vue";
 import ConfessionCard from "./ConfessionCard.vue";
 import { useRouter } from "vue-router";
 
@@ -126,6 +131,8 @@ const page = ref(1);
 const isLoading = ref(false);
 const hasMore = ref(true);
 const selectedEmotion = ref<string | null>(null); // current filter tracker
+
+const columnCount = ref(5);
 
 const loadMoreTrigger = ref<HTMLElement | null>(null);
 let observer: IntersectionObserver | null = null;
@@ -187,7 +194,28 @@ function clearFilter() {
   getPosts();
 }
 
+function updateColumnCount() {
+  const w = window.innerWidth;
+  if (w < 64) {
+    columnCount.value = 1;
+  } else if (w < 1024) {
+    columnCount.value = 2;
+  } else {
+    columnCount.value = 3;
+  }
+}
+
+const masonryColumns = computed(() => {
+  const cols: any[][] = Array.from({ length: columnCount.value }, () => []);
+  posts.value.forEach((post, index) => {
+    cols[index % columnCount.value]?.push(post);
+  });
+  return cols;
+});
+
 onMounted(() => {
+  updateColumnCount();
+  window.addEventListener("resize", updateColumnCount);
   requestAnimationFrame(() => {
     loaded.value = true;
   });
@@ -231,6 +259,7 @@ const logout = () => {
 };
 
 onUnmounted(() => {
+  window.removeEventListener("resize", updateColumnCount);
   if (observer && loadMoreTrigger.value) {
     observer.unobserve(loadMoreTrigger.value);
   }
