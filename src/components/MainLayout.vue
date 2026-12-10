@@ -176,7 +176,7 @@ function scrollToTop() {
 function goToOthers() {
   VueScrollTo.scrollTo("#others-confessions-section", 1100, {
     easing: [0.22, 1, 0.36, 1],
-    offset: 0,
+    offset: -100,
     cancelable: true,
   });
 }
