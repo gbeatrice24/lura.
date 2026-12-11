@@ -12,11 +12,11 @@
     <div>
       <h1
         @click="scrollToTop"
-        class="fixed left-6 z-50 text-[100px] font-bold leading-none origin-top-left will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        class="fixed left-6 z-50 md:text-8xl text-7xl font-bold leading-none origin-top-left will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
         :class="
           isScrolled
             ? 'top-5 translate-x-0 translate-y-0 scale-[0.36] cursor-pointer'
-            : 'top-22  translate-x-[calc(50vw-50%-1.5rem)] translate-y-[60px] scale-100'
+            : 'md:top-22 top-9  translate-x-[calc(50vw-50%-1.5rem)] translate-y-[60px] scale-100'
         "
       >
         lura.
@@ -39,13 +39,17 @@
     </div>
 
     <div
-      class="relative z-10 flex flex-col items-center pt-[380px] space-y-15 opacity-0 transition-opacity duration-2000"
+      class="relative z-10 flex flex-col items-center pt-60 md:pt-[380px] space-y-15 opacity-0 transition-opacity duration-2000"
       :class="{ 'opacity-100': loaded }"
     >
-      <h3 class="text-[36px] italic font-light text-[#C1C1C1]">
+      <h3
+        class="md:text-[36px] text-lg text-center italic font-light text-[#C1C1C1]"
+      >
         what would you say if no one knew it was you?
       </h3>
-      <p class="w-150 text-center text-gray-400 text-lg">
+      <p
+        class="w-full max-w-[600px] text-center text-gray-400 md:text-lg text-sm leading-relaxed px-6"
+      >
         say the small thing you've been carrying, minus names or profiles,
         without anyone knowing it's you. the cards feel what you feel.
       </p>
@@ -145,28 +149,23 @@ const router = useRouter();
 
 const loaded = ref(false);
 const isScrolled = ref(false);
-const confessionsSection = ref<HTMLElement | null>(null);
-let sectionObserver: IntersectionObserver | null = null;
+
+function handleScroll() {
+  const threshold = window.innerWidth < 768 ? 60 : 160;
+  isScrolled.value = window.scrollY > threshold;
+}
 
 onMounted(() => {
   requestAnimationFrame(() => {
     loaded.value = true;
   });
 
-  sectionObserver = new IntersectionObserver(
-    (entries) => {
-      isScrolled.value = entries[0].isIntersecting;
-    },
-    { threshold: 0, rootMargin: "0px 0px 100px 0px" },
-  );
-
-  if (confessionsSection.value) {
-    sectionObserver.observe(confessionsSection.value);
-  }
+  handleScroll();
+  window.addEventListener("scroll", handleScroll, { passive: true });
 });
 
 onUnmounted(() => {
-  sectionObserver?.disconnect();
+  window.removeEventListener("scroll", handleScroll);
 });
 
 function scrollToTop() {
