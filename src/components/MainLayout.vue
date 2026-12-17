@@ -55,9 +55,18 @@
       </p>
       <button
         @click="goToWritePage"
-        class="flex items-center justify-center gap-1 px-4 w-44 h-10 md:w-[230px] md:h-[50px] cursor-pointer bg-[#c0d1c9] text-black text-sm md:text-[18px] font-semibold rounded-full transition-all duration-750 hover:drop-shadow-[0_0_20px_rgba(79,109,122,0.75)] hover:-translate-y-1"
+        style="--glow: #c0d1c9"
+        :class="[
+          'relative flex items-center justify-center gap-1.5 px-4 w-45 h-10 md:w-[230px] md:h-[50px] rounded-full cursor-pointer',
+          'text-gray-200 text-sm md:text-[18px] font-semibold backdrop-blur-md',
+          'border border-[color-mix(in_srgb,var(--glow)_28%,rgba(255,255,255,0.1))]',
+          'bg-[radial-gradient(ellipse_at_top,color-mix(in_srgb,var(--glow)_35%,transparent),color-mix(in_srgb,var(--glow)_10%,rgba(255,255,255,0.04))_85%)]',
+          'shadow-[inset_0_0_28px_color-mix(in_srgb,var(--glow)_18%,transparent)]',
+          'transition-all duration-300 hover:scale-[1.02] hover:border-[color-mix(in_srgb,var(--glow)_55%,rgba(255,255,255,0.2))]',
+          'hover:shadow-[0_0_30px_color-mix(in_srgb,var(--glow)_35%,transparent),inset_0_0_35px_color-mix(in_srgb,var(--glow)_25%,transparent)]',
+        ]"
       >
-        <img src="../assets/FeatherWrite.svg" class="w-4 md:w-6 h-auto" />
+        <img src="../assets/FeatherWriteWhite.svg" class="w-4 md:w-6 h-auto" />
         write a confession
       </button>
 
