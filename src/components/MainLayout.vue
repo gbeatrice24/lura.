@@ -39,11 +39,11 @@
     </div>
 
     <div
-      class="relative z-10 flex flex-col items-center pt-30 md:pt-[380px] space-y-15 opacity-0 transition-opacity duration-2000"
+      class="relative z-10 flex flex-col items-center pt-40 md:pt-[380px] space-y-15 opacity-0 transition-opacity duration-2000"
       :class="{ 'opacity-100': loaded }"
     >
       <h3
-        class="md:text-[36px] px-9 text-2xl text-center italic font-light text-[#C1C1C1]"
+        class="md:text-[36px] px-9 text-4xl text-center italic font-light text-[#C1C1C1]"
       >
         leave some weight behind
       </h3>
@@ -55,16 +55,16 @@
       </p>
       <button
         @click="goToWritePage"
-        class="flex items-center justify-center gap-1 px-4 w-45 h-8 md:w-[230px] md:h-[50px] cursor-pointer bg-[#c0d1c9] text-black text-sm md:text-[18px] font-semibold rounded-full transition-all duration-750 hover:drop-shadow-[0_0_20px_rgba(79,109,122,0.75)] hover:-translate-y-1"
+        class="flex items-center justify-center gap-1 px-4 w-44 h-10 md:w-[230px] md:h-[50px] cursor-pointer bg-[#c0d1c9] text-black text-sm md:text-[18px] font-semibold rounded-full transition-all duration-750 hover:drop-shadow-[0_0_20px_rgba(79,109,122,0.75)] hover:-translate-y-1"
       >
-        write a confession
         <img src="../assets/FeatherWrite.svg" class="w-4 md:w-6 h-auto" />
+        write a confession
       </button>
 
       <!-- colors section-->
       <section>
         <div
-          class="grid grid-cols-2 gap-x-10 gap-y-3 md:flex md:items-center md:gap-5 text-sm text-gray-400"
+          class="flex flex-wrap justify-center items-center gap-x-5 gap-y-2 max-w-xs md:max-w-none text-sm text-gray-400"
         >
           <div class="flex items-center gap-2">
             <div
@@ -108,19 +108,19 @@
             ></div>
             excitement
           </div>
-          <div class="flex items-center gap-2">
+          <!--  <div class="flex items-center gap-2">
             <div
               class="w-[7px] aspect-square rounded-full bg-neutral shadow-[0_0_5px_1px_var(--color-neutral)]"
             ></div>
             neutral
-          </div>
+          </div> -->
         </div>
       </section>
 
       <div
         class="flex flex-col items-center justify-center mt-auto pb-30 space-y-7"
       >
-        <h3 class="text-lg md:text-[20px] italic font-light">
+        <h3 class="hidden md:block text-[20px] italic font-light">
           see todays confessions
         </h3>
         <button
