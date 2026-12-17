@@ -27,8 +27,8 @@
         class="group fixed top-4 left-28 z-50 items-center justify-center w-10 h-10 cursor-pointer transition-all duration-800"
         :class="
           isScrolled
-            ? 'opacity-100'
-            : 'opacity-0 -translate-x-100 pointer-events-none'
+            ? 'opacity-100 duration-500 ease-in-out md:delay-500'
+            : 'opacity-0 duration-200 ease-out delay-0 pointer-events-none'
         "
       >
         <img
@@ -39,7 +39,7 @@
     </div>
 
     <div
-      class="relative z-10 flex flex-col items-center pt-40 md:pt-[380px] space-y-15 opacity-0 transition-opacity duration-2000"
+      class="relative z-10 flex flex-col items-center pt-35 md:pt-[380px] space-y-15 opacity-0 transition-opacity duration-2000"
       :class="{ 'opacity-100': loaded }"
     >
       <h3
