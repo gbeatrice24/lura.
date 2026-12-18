@@ -1,13 +1,17 @@
 <template>
   <Teleport to="body">
-    <div class="fixed top-6 right-6 z-50">
-      <div v-if="isLoggedIn" class="flex items-center gap-4">
-        <span class="text-white/80 font-medium text-sm">
-          Hello, <span class="font-bold text-white">{{ currentUsername }}</span>
+    <div class="fixed top-5 right-4 md:top-6 md:right-6 z-50 flex items-center">
+      <div v-if="isLoggedIn" class="flex items-center gap-2 md:gap-4">
+        <span class="hidden md:inlnie text-white/80 font-medium text-sm">
+          Hello,
         </span>
+        <span class="font-bold text-white">
+          {{ currentUsername }}
+        </span>
+
         <button
           @click="logout"
-          class="text-xs cursor-pointer bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-full backdrop-blur-md transition"
+          class="text-xs md:text-sm cursor-pointer bg-white/10 hover:bg-white/20 text-white px-5 py-2.5 rounded-full backdrop-blur-md transition"
         >
           Logout
         </button>
@@ -16,9 +20,10 @@
       <button
         v-else
         @click="goToAuth"
-        class="text-sm bg-white text-darkgreen font-semibold px-6 py-2 rounded-full hover:bg-gray-100 transition shadow-lg"
+        class="text-xs md:text-sm md:bg-white text-darkgreen font-semibold px-5 py-2.5 rounded-full hover:bg-gray-100 transition shadow-lg"
       >
-        Signup
+        <img src="../assets/ProfileIcon.svg" class="w-5 h-5 md:hidden" />
+        <span class="hidden md:inline">Signup</span>
       </button>
     </div>
   </Teleport>
