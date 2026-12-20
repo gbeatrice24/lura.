@@ -73,191 +73,129 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-  <div class="auth-wrapper">
-    <div class="auth-card">
-      <div class="auth-header">
-        <h2 :class="{ active: isLogin }" @click="isLogin = true">Log in</h2>
-        <h2 :class="{ active: !isLogin }" @click="isLogin = false">Sign up</h2>
+  <h1
+    @click="goHome"
+    class="fixed top-15 md:top-24 left-1/2 -translate-x-1/2 z-50 text-7xl md:text-8xl font-bold leading-none cursor-pointer"
+  >
+    lura.
+  </h1>
+
+  <div
+    class="flex justify-center items-center min-h-[80vh] px-[20px] pb-[20px] pt-[50%] md:pt-[40%]"
+  >
+    <div
+      class="bg-[color:var(--card-bg,#ffffff)] border border-[color:var(--border-color,#eaeaea)] rounded-[16px] p-[40px] w-full max-w-[400px] shadow-[0_4px_20px_rgba(0,0,0,0.05)]"
+    >
+      <div
+        class="flex justify-around mb-[30px] border-b-2 border-b-[color:var(--border-color,#eaeaea)]"
+      >
+        <h2
+          class="text-[1.2rem] cursor-pointer pb-[10px] transition-all duration-300 ease-[ease] select-none"
+          :class="
+            isLogin
+              ? 'text-[color:var(--text-main,#222)] border-b-2 border-b-[color:var(--text-main,#222)] -mb-[2px]'
+              : 'text-[#888]'
+          "
+          @click="isLogin = true"
+        >
+          Log in
+        </h2>
+        <h2
+          class="text-[1.2rem] cursor-pointer pb-[10px] transition-all duration-300 ease-[ease] select-none"
+          :class="
+            !isLogin
+              ? 'text-[color:var(--text-main,#222)] border-b-2 border-b-[color:var(--text-main,#222)] -mb-[2px]'
+              : 'text-[#888]'
+          "
+          @click="isLogin = false"
+        >
+          Sign up
+        </h2>
       </div>
 
-      <div v-if="generatedUsername" class="success-screen">
+      <div
+        v-if="generatedUsername"
+        class="text-center flex flex-col gap-[20px]"
+      >
         <h3>Welcome to lura.</h3>
-        <p class="warning-text">
+        <p class="text-[#d9534f] text-[0.9rem] leading-[1.4]">
           This is your generated username:
           <strong>Please write it down in a secure place!</strong> If you forget
           your log in credentials you can't recover your account!
         </p>
-        <div class="generated-name-box">
+        <div
+          class="bg-[#f4f4f4] p-[20px] rounded-[8px] text-[1.5rem] font-bold tracking-[1px] text-[#222] border-2 border-dashed border-[#ccc]"
+        >
           {{ generatedUsername }}
         </div>
-        <button class="primary-btn" @click="goToLoginWithGeneratedName">
+        <button
+          class="bg-[color:var(--text-main,#222)] text-[#fff] border-none rounded-[8px] p-[14px] text-[1rem] font-semibold cursor-pointer transition-opacity duration-200 mt-[10px] enabled:hover:opacity-80 disabled:bg-[#aaa] disabled:cursor-not-allowed"
+          @click="goToLoginWithGeneratedName"
+        >
           Go To Login
         </button>
       </div>
 
-      <form v-else @submit.prevent="handleSubmit" class="auth-form">
-        <div v-if="isLogin" class="input-group">
-          <label>Secret username</label>
+      <form
+        v-else
+        @submit.prevent="handleSubmit"
+        class="flex flex-col gap-[20px]"
+      >
+        <div v-if="isLogin" class="flex flex-col gap-[8px]">
+          <label class="text-[0.9rem] font-semibold text-[#555]"
+            >Secret username</label
+          >
           <input
             type="text"
             v-model="username"
             placeholder="ex. SilentFox891"
             required
+            class="py-[12px] px-[16px] border border-[#ccc] rounded-[8px] text-[1rem] outline-none transition-[border-color] duration-200 focus:border-[#555]"
           />
         </div>
 
-        <div class="input-group">
-          <label>Password</label>
+        <div class="flex flex-col gap-[8px]">
+          <label class="text-[0.9rem] font-semibold text-[#555]"
+            >Password</label
+          >
           <input
             type="password"
             v-model="password"
             placeholder="At least 6 characters"
             required
             minlength="6"
+            class="py-[12px] px-[16px] border border-[#ccc] rounded-[8px] text-[1rem] outline-none transition-[border-color] duration-200 focus:border-[#555]"
           />
         </div>
 
-        <div v-if="!isLogin" class="input-group">
-          <label>Confirm password</label>
+        <div v-if="!isLogin" class="flex flex-col gap-[8px]">
+          <label class="text-[0.9rem] font-semibold text-[#555]"
+            >Confirm password</label
+          >
           <input
             type="password"
             v-model="confirmPassword"
             placeholder="Please write your password again!"
             required
+            class="py-[12px] px-[16px] border border-[#ccc] rounded-[8px] text-[1rem] outline-none transition-[border-color] duration-200 focus:border-[#555]"
           />
         </div>
 
-        <div v-if="errorMessage" class="error-msg">{{ errorMessage }}</div>
+        <div
+          v-if="errorMessage"
+          class="text-[#d9534f] text-[0.9rem] text-center"
+        >
+          {{ errorMessage }}
+        </div>
 
-        <button type="submit" class="primary-btn" :disabled="isLoading">
+        <button
+          type="submit"
+          class="bg-[color:var(--text-main,#222)] text-[#fff] border-none rounded-[8px] p-[14px] text-[1rem] font-semibold cursor-pointer transition-opacity duration-200 mt-[10px] enabled:hover:opacity-80 disabled:bg-[#aaa] disabled:cursor-not-allowed"
+          :disabled="isLoading"
+        >
           {{ isLoading ? "Loading..." : isLogin ? "Login" : "Signup" }}
         </button>
       </form>
     </div>
   </div>
 </template>
-
-<style scoped>
-.auth-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 80vh;
-  padding: 20px;
-}
-
-.auth-card {
-  background: var(--card-bg, #ffffff);
-  border: 1px solid var(--border-color, #eaeaea);
-  border-radius: 16px;
-  padding: 40px;
-  width: 100%;
-  max-width: 400px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-}
-
-.auth-header {
-  display: flex;
-  justify-content: space-around;
-  margin-bottom: 30px;
-  border-bottom: 2px solid var(--border-color, #eaeaea);
-}
-
-.auth-header h2 {
-  font-size: 1.2rem;
-  color: #888;
-  cursor: pointer;
-  padding-bottom: 10px;
-  transition: all 0.3s ease;
-  user-select: none;
-}
-
-.auth-header h2.active {
-  color: var(--text-main, #222);
-  border-bottom: 2px solid var(--text-main, #222);
-  margin-bottom: -2px; /* Rálóg az alsó vonalra */
-}
-
-.auth-form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.input-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.input-group label {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #555;
-}
-
-.input-group input {
-  padding: 12px 16px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 1rem;
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-.input-group input:focus {
-  border-color: #555;
-}
-
-.primary-btn {
-  background: var(--text-main, #222);
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  padding: 14px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: opacity 0.2s;
-  margin-top: 10px;
-}
-
-.primary-btn:hover:not(:disabled) {
-  opacity: 0.8;
-}
-
-.primary-btn:disabled {
-  background: #aaa;
-  cursor: not-allowed;
-}
-
-.error-msg {
-  color: #d9534f;
-  font-size: 0.9rem;
-  text-align: center;
-}
-
-.success-screen {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.warning-text {
-  color: #d9534f;
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
-
-.generated-name-box {
-  background: #f4f4f4;
-  padding: 20px;
-  border-radius: 8px;
-  font-size: 1.5rem;
-  font-weight: bold;
-  letter-spacing: 1px;
-  color: #222;
-  border: 2px dashed #ccc;
-}
-</style>
