@@ -26,6 +26,10 @@ const goToLoginWithGeneratedName = () => {
   generatedUsername.value = "";
 };
 
+const goHome = async () => {
+  router.push("/");
+};
+
 const handleSubmit = async () => {
   if (!isLogin.value && password.value !== confirmPassword.value) {
     errorMessage.value = "The passwords don't match!";
@@ -84,29 +88,29 @@ const handleSubmit = async () => {
     class="flex justify-center items-center min-h-[80vh] px-[20px] pb-[20px] pt-[50%] md:pt-[40%]"
   >
     <div
-      class="bg-[color:var(--card-bg,#ffffff)] border border-[color:var(--border-color,#eaeaea)] rounded-[16px] p-[40px] w-full max-w-[400px] shadow-[0_4px_20px_rgba(0,0,0,0.05)]"
+      style="--glow: #9eb0a8"
+      :class="[
+        'relative w-full rounded-[28px] p-6 flex flex-col cursor-pointer hover:z-10',
+        'text-gray-200 border border-[color-mix(in_srgb,var(--glow)_28%,rgba(255,255,255,0.1))]',
+        'bg-[radial-gradient(ellipse_at_top,color-mix(in_srgb,var(--glow)_35%,transparent),color-mix(in_srgb,var(--glow)_10%,rgba(255,255,255,0.04))_85%)]',
+        'shadow-[inset_0_0_28px_color-mix(in_srgb,var(--glow)_18%,transparent)]',
+        'transition-all duration-300 hover:scale-[1.02] hover:border-[color-mix(in_srgb,var(--glow)_55%,rgba(255,255,255,0.2))]',
+        'hover:shadow-[0_0_30px_color-mix(in_srgb,var(--glow)_35%,transparent),inset_0_0_35px_color-mix(in_srgb,var(--glow)_25%,transparent)]',
+      ]"
     >
       <div
         class="flex justify-around mb-[30px] border-b-2 border-b-[color:var(--border-color,#eaeaea)]"
       >
         <h2
           class="text-[1.2rem] cursor-pointer pb-[10px] transition-all duration-300 ease-[ease] select-none"
-          :class="
-            isLogin
-              ? 'text-[color:var(--text-main,#222)] border-b-2 border-b-[color:var(--text-main,#222)] -mb-[2px]'
-              : 'text-[#888]'
-          "
+          :class="isLogin ? 'text-white' : 'text-[#9eb0a8]'"
           @click="isLogin = true"
         >
           Log in
         </h2>
         <h2
           class="text-[1.2rem] cursor-pointer pb-[10px] transition-all duration-300 ease-[ease] select-none"
-          :class="
-            !isLogin
-              ? 'text-[color:var(--text-main,#222)] border-b-2 border-b-[color:var(--text-main,#222)] -mb-[2px]'
-              : 'text-[#888]'
-          "
+          :class="!isLogin ? 'text-white' : 'text-[#9eb0a8]'"
           @click="isLogin = false"
         >
           Sign up
@@ -150,7 +154,7 @@ const handleSubmit = async () => {
             v-model="username"
             placeholder="ex. SilentFox891"
             required
-            class="py-[12px] px-[16px] border border-[#ccc] rounded-[8px] text-[1rem] outline-none transition-[border-color] duration-200 focus:border-[#555]"
+            class="py-[12px] px-[16px] bg-[#9eb0a8]/30 border-2 border-transparent rounded-[15px] text-[1rem] outline-none transition-[border-color] duration-200 focus:border-[color-mix(in_srgb,var(--glow)_28%,rgba(255,255,255,0.1))]"
           />
         </div>
 
@@ -164,7 +168,7 @@ const handleSubmit = async () => {
             placeholder="At least 6 characters"
             required
             minlength="6"
-            class="py-[12px] px-[16px] border border-[#ccc] rounded-[8px] text-[1rem] outline-none transition-[border-color] duration-200 focus:border-[#555]"
+            class="py-[12px] px-[16px] bg-[#9eb0a8]/30 border-2 border-transparent rounded-[15px] text-[1rem] outline-none transition-[border-color] duration-200 focus:border-[color-mix(in_srgb,var(--glow)_28%,rgba(255,255,255,0.1))]"
           />
         </div>
 
@@ -177,7 +181,7 @@ const handleSubmit = async () => {
             v-model="confirmPassword"
             placeholder="Please write your password again!"
             required
-            class="py-[12px] px-[16px] border border-[#ccc] rounded-[8px] text-[1rem] outline-none transition-[border-color] duration-200 focus:border-[#555]"
+            class="py-[12px] px-[16px] bg-[#9eb0a8]/30 border-2 border-transparent rounded-[15px] text-[1rem] outline-none transition-[border-color] duration-200 focus:border-[color-mix(in_srgb,var(--glow)_28%,rgba(255,255,255,0.1))]"
           />
         </div>
 
