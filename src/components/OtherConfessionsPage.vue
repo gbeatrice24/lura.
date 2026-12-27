@@ -166,6 +166,12 @@ const isLoading = ref(false);
 const hasMore = ref(true);
 const selectedEmotion = ref<string | null>(null); // current filter tracker
 const filterMode = ref<"theme" | "emotion">("emotion");
+const selectedClusterId = ref<number | null>(null);
+const selectedThemeTitle = ref<string | null>(null);
+
+const hasActiveFilter = computed(
+  () => selectedEmotion.value !== null || selectedClusterId.value !== null,
+);
 
 const columnCount = ref(5);
 
@@ -182,18 +188,23 @@ async function getPosts() {
   isLoading.value = true;
 
   try {
-    let url = `${apiBaseUrl}/api/posts?page=${page.value}&limit=${FETCH_LIMIT}`;
+    const params = new URLSearchParams({
+      page: String(page.value),
+      limit: String(FETCH_LIMIT),
+    });
+
     if (selectedEmotion.value) {
-      url += `&emotion=${selectedEmotion.value}`;
+      params.set("emotion", selectedEmotion.value);
+    } else if (selectedClusterId.value !== null) {
+      params.set("clusterId", String(selectedClusterId.value));
     }
 
-    // JUST CHANGE THIS ONE LINE:
-    const response = await fetch(url);
-
+    const response = await fetch(
+      `${apiBaseUrl}/api/posts?${params.toString()}`,
+    );
     if (!response.ok) throw new Error("Failed to fetch");
 
     const newPosts = await response.json();
-
     if (newPosts.length < FETCH_LIMIT) {
       hasMore.value = false;
     }
@@ -207,6 +218,14 @@ async function getPosts() {
   } finally {
     isLoading.value = false;
   }
+}
+
+function resetAndFetch() {
+  posts.value = [];
+  page.value = 1;
+  hasMore.value = true;
+  errorMessage.value = "";
+  getPosts();
 }
 
 function filterByEmotion(emotion: string) {
