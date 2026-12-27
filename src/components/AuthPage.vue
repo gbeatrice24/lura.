@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, watch } from "vue";
 import { useRouter } from "vue-router";
 
 const router = useRouter();
@@ -74,6 +74,12 @@ const handleSubmit = async () => {
     isLoading.value = false;
   }
 };
+
+watch(isLogin, () => {
+  password.value = "";
+  confirmPassword.value = "";
+  errorMessage.value = "";
+});
 </script>
 
 <template>
@@ -90,12 +96,10 @@ const handleSubmit = async () => {
     <div
       style="--glow: #9eb0a8"
       :class="[
-        'relative w-full rounded-[28px] p-6 flex flex-col cursor-pointer hover:z-10',
+        'relative w-full rounded-[28px] p-6 flex flex-col max-w-[570px]',
         'text-gray-200 border border-[color-mix(in_srgb,var(--glow)_28%,rgba(255,255,255,0.1))]',
         'bg-[radial-gradient(ellipse_at_top,color-mix(in_srgb,var(--glow)_35%,transparent),color-mix(in_srgb,var(--glow)_10%,rgba(255,255,255,0.04))_85%)]',
         'shadow-[inset_0_0_28px_color-mix(in_srgb,var(--glow)_18%,transparent)]',
-        'transition-all duration-300 hover:scale-[1.02] hover:border-[color-mix(in_srgb,var(--glow)_55%,rgba(255,255,255,0.2))]',
-        'hover:shadow-[0_0_30px_color-mix(in_srgb,var(--glow)_35%,transparent),inset_0_0_35px_color-mix(in_srgb,var(--glow)_25%,transparent)]',
       ]"
     >
       <div
@@ -146,7 +150,7 @@ const handleSubmit = async () => {
         class="flex flex-col gap-[20px]"
       >
         <div v-if="isLogin" class="flex flex-col gap-[8px]">
-          <label class="text-[0.9rem] font-semibold text-[#555]"
+          <label class="text-[0.9rem] font-semibold text-[#b1c4bc]"
             >Secret username</label
           >
           <input
@@ -159,7 +163,7 @@ const handleSubmit = async () => {
         </div>
 
         <div class="flex flex-col gap-[8px]">
-          <label class="text-[0.9rem] font-semibold text-[#555]"
+          <label class="text-[0.9rem] font-semibold text-[#b1c4bc]"
             >Password</label
           >
           <input
@@ -173,7 +177,7 @@ const handleSubmit = async () => {
         </div>
 
         <div v-if="!isLogin" class="flex flex-col gap-[8px]">
-          <label class="text-[0.9rem] font-semibold text-[#555]"
+          <label class="text-[0.9rem] font-semibold text-[#b1c4bc]"
             >Confirm password</label
           >
           <input
@@ -194,7 +198,7 @@ const handleSubmit = async () => {
 
         <button
           type="submit"
-          class="bg-[color:var(--text-main,#222)] text-[#fff] border-none rounded-[8px] p-[14px] text-[1rem] font-semibold cursor-pointer transition-opacity duration-200 mt-[10px] enabled:hover:opacity-80 disabled:bg-[#aaa] disabled:cursor-not-allowed"
+          class="self-end mt-3 text-xs md:text-sm w-20 md:w-25 bg-white text-black font-semibold px-5 py-2.5 rounded-full hover:bg-gray-100 hover:shadow-[0_0_15px_rgba(255,255,255,0.6)] transition duration-600 cursor-pointer"
           :disabled="isLoading"
         >
           {{ isLoading ? "Loading..." : isLogin ? "Login" : "Signup" }}

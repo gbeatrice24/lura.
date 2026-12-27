@@ -20,7 +20,7 @@
       <button
         v-else
         @click="goToAuth"
-        class="text-xs md:text-sm md:bg-white text-darkgreen font-semibold px-5 py-2.5 rounded-full hover:bg-gray-100 transition shadow-lg"
+        class="text-xs md:text-sm md:bg-white text-darkgreen font-semibold px-5 py-2.5 rounded-full hover:bg-gray-100 hover:shadow-[0_0_15px_rgba(255,255,255,0.6)] transition duration-600 cursor-pointer"
       >
         <img src="../assets/ProfileIcon.svg" class="w-5 h-5 md:hidden" />
         <span class="hidden md:inline">Signup</span>
