@@ -4,9 +4,9 @@
     :class="[
       'relative w-full rounded-[28px] p-6 flex flex-col',
       'text-gray-200 border border-[color-mix(in_srgb,var(--glow)_28%,rgba(255,255,255,0.1))]',
-      'opacity-70 bg-[radial-gradient(ellipse_at_top,color-mix(in_srgb,var(--glow)_35%,transparent),color-mix(in_srgb,var(--glow)_10%,rgba(255,255,255,0.04))_85%)]',
+      'bg-[radial-gradient(ellipse_at_top,color-mix(in_srgb,var(--glow)_35%,transparent),color-mix(in_srgb,var(--glow)_10%,rgba(255,255,255,0.04))_85%)]',
       'shadow-[inset_0_0_28px_color-mix(in_srgb,var(--glow)_18%,transparent)]',
-      'hover:opacity-100',
+      'opacity-100 md:opacity-70 transition-[opacity,transform,scale] duration-400 ease-in-out hover:opacity-100 hover:scale-[1.02]',
     ]"
   >
     <h2
