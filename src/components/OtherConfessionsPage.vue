@@ -228,24 +228,44 @@ function resetAndFetch() {
   getPosts();
 }
 
-function filterByEmotion(emotion: string) {
-  if (selectedEmotion.value === emotion) return;
+function handleClick(post: any) {
+  if (filterMode.value === "emotion") {
+    filterByEmotion(post.primaryEmotion);
+  } else {
+    filterByTheme(post);
+  }
+}
 
+function filterByEmotion(emotion?: string) {
+  if (!emotion || selectedEmotion.value === emotion) return;
+
+  selectedClusterId.value = null;
+  selectedThemeTitle.value = null;
   selectedEmotion.value = emotion;
+  resetAndFetch();
+}
 
-  posts.value = [];
-  page.value = 1;
-  hasMore.value = true;
+function filterByTheme(post: any) {
+  const clusterId = post.clusterId;
+  if (clusterId === null || clusterId === undefined) {
+    errorMessage.value = "the post hasn't got a theme yet.";
+    return;
+  }
+  if (selectedClusterId.value === clusterId) {
+    return;
+  }
 
-  getPosts();
+  selectedEmotion.value = null;
+  selectedClusterId.value = clusterId;
+  selectedThemeTitle.value = post.title;
+  resetAndFetch();
 }
 
 function clearFilter() {
   selectedEmotion.value = null;
-  posts.value = [];
-  page.value = 1;
-  hasMore.value = true;
-  getPosts();
+  selectedClusterId.value = null;
+  selectedThemeTitle.value = null;
+  resetAndFetch();
 }
 
 function updateColumnCount() {
@@ -278,13 +298,12 @@ onMounted(() => {
 
   observer = new IntersectionObserver(
     (entries) => {
-      // If the invisible div intersects with the bottom of the screen, load more!
       if (entries[0].isIntersecting) {
         getPosts();
       }
     },
     {
-      rootMargin: "100px", // Starts loading 100px before the user actually hits the bottom for a smoother experience
+      rootMargin: "100px",
     },
   );
 
