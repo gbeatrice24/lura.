@@ -56,6 +56,7 @@
         </button>
       </h3>
     </section>
+
     <div
       v-if="selectedEmotion"
       class="mb-8 flex items-center gap-4 bg-white/20 px-6 py-2 rounded-full backdrop-blur-md"
@@ -164,6 +165,7 @@ const page = ref(1);
 const isLoading = ref(false);
 const hasMore = ref(true);
 const selectedEmotion = ref<string | null>(null); // current filter tracker
+const filterMode = ref<"theme" | "emotion">("emotion");
 
 const columnCount = ref(5);
 
