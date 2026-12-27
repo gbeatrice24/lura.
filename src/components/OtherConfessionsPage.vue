@@ -28,53 +28,68 @@
     </div>
   </Teleport>
   <div class="min-h-screen w-full flex flex-col items-center text-white">
-    <section>
-      <h3 class="text-xs md:text-sm text-white/50">
-        hint: press a card to view other posts with the same
-        <button
-          @click="filterMode = 'theme'"
-          class="cursor-pointer transition-colors duration-200"
-          :class="
-            filterMode === 'theme'
-              ? 'text-white'
-              : 'text-white/50 hover:text-white/80'
-          "
-        >
-          theme
-        </button>
-        /
-        <button
-          @click="filterMode = 'emotion'"
-          class="cursor-pointer transition-colors duration-200"
-          :class="
-            filterMode === 'emotion'
-              ? 'text-white'
-              : 'text-white/50 hover:text-white/80'
-          "
-        >
-          emotion
-        </button>
-      </h3>
-    </section>
-
     <div
-      v-if="selectedEmotion"
-      class="mb-8 flex items-center gap-4 bg-white/20 px-6 py-2 rounded-full backdrop-blur-md"
+      class="w-full max-w-5xl mx-auto px-6 pb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:min-h-9"
     >
-      <span class="text-sm font-semibold">
-        viewing emotion:
-        <span class="uppercase tracking-wider ml-1">{{ selectedEmotion }}</span>
+      <section class="text-left">
+        <h3 class="text-xs md:text-sm text-white/50">
+          hint: press a card to view other posts with the same
+          <button
+            @click="filterMode = 'theme'"
+            class="cursor-pointer transition-colors duration-200"
+            :class="
+              filterMode === 'theme'
+                ? 'text-white'
+                : 'text-white/50 hover:text-white/80'
+            "
+          >
+            theme
+          </button>
+          /
+          <button
+            @click="filterMode = 'emotion'"
+            class="cursor-pointer transition-colors duration-200"
+            :class="
+              filterMode === 'emotion'
+                ? 'text-white'
+                : 'text-white/50 hover:text-white/80'
+            "
+          >
+            emotion
+          </button>
+        </h3>
+      </section>
+
+      <!-- active filter -->
+      <div v-if="hasActiveFilter" class="flex items-center gap-2">
+        <div class="flex items-center gap-2 text-sm text-gray-400">
+          <div
+            :style="{
+              '--glow': selectedEmotion
+                ? `var(--color-${selectedEmotion})`
+                : '#c0d1c9',
+            }"
+            class="w-[7px] aspect-square rounded-full bg-[var(--glow)] shadow-[0_0_5px_1px_var(--glow)]"
+          ></div>
+          <span v-if="selectedEmotion">
+            {{ selectedEmotion }}
+          </span>
+          <span v-else class="max-w-[160px] truncate">
+            {{ selectedThemeTitle }}
+          </span>
+        </div>
+
         <button
+          type="button"
           @click="clearFilter"
-          class="text-xs bg-white text-darkgreen px-3 py-1 rounded-full hover:bg-gray-100 transition"
+          class="text-sm text-white/80 font-semibold px-1 py-1 rounded-full hover:text-white transition cursor-pointer"
         >
           cancel
         </button>
-      </span>
+      </div>
+
+      <p v-if="errorMessage" class="text-red-100">{{ errorMessage }}</p>
     </div>
-
-    <p v-if="errorMessage" class="mt-4 text-red-100">{{ errorMessage }}</p>
-
     <div
       class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-5xl mx-auto px-6 pt-4 pb-4 items-start"
     >
@@ -87,10 +102,11 @@
           v-for="post in col"
           :key="post._id || post.id"
           :post="post"
-          @click="filterByEmotion(post.primaryEmotion)"
+          @click="handleClick(post)"
         />
       </div>
     </div>
+
     <div
       ref="loadMoreTrigger"
       class="w-full h-20 flex justify-center items-center pb-12"
@@ -107,7 +123,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import ConfessionCard from "./ConfessionCard.vue";
 import { useRouter } from "vue-router";
 
@@ -173,6 +189,13 @@ const hasActiveFilter = computed(
   () => selectedEmotion.value !== null || selectedClusterId.value !== null,
 );
 
+watch(filterMode, () => {
+  errorMessage.value = "";
+  if (hasActiveFilter.value) {
+    clearFilter();
+  }
+});
+
 const columnCount = ref(5);
 
 const loadMoreTrigger = ref<HTMLElement | null>(null);
@@ -237,7 +260,11 @@ function handleClick(post: any) {
 }
 
 function filterByEmotion(emotion?: string) {
-  if (!emotion || selectedEmotion.value === emotion) return;
+  if (!emotion) return;
+  if (selectedEmotion.value === emotion) {
+    errorMessage.value = "";
+    return;
+  }
 
   selectedClusterId.value = null;
   selectedThemeTitle.value = null;
@@ -248,10 +275,14 @@ function filterByEmotion(emotion?: string) {
 function filterByTheme(post: any) {
   const clusterId = post.clusterId;
   if (clusterId === null || clusterId === undefined) {
+    selectedEmotion.value = null;
+    selectedClusterId.value = null;
+    selectedThemeTitle.value = null;
     errorMessage.value = "the post hasn't got a theme yet.";
     return;
   }
   if (selectedClusterId.value === clusterId) {
+    errorMessage.value = "";
     return;
   }
 
