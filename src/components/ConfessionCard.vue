@@ -29,7 +29,7 @@
       </p>
 
       <button
-        class="bg-white shadow-[0_0_15px_rgba(255,255,255,0.6)] text-green-950 rounded-2xl w-14 text-[11px] font-semibold p-0.75 cursor-pointer"
+        class="bg-white shadow-[0_0_15px_rgba(255,255,255,0.6)] text-green-950 rounded-2xl w-14 text-xs font-semibold p-1.5 hover:bg-gray-100 hover:shadow-[0_0_15px_rgba(255,255,255,0.9)] transition duration-600 cursor-pointer"
         @click.stop="handleEcho"
       >
         echo
