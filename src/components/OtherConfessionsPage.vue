@@ -28,6 +28,34 @@
     </div>
   </Teleport>
   <div class="min-h-screen w-full flex flex-col items-center text-white">
+    <section>
+      <h3 class="text-xs md:text-sm text-white/50">
+        hint: press a card to view other posts with the same
+        <button
+          @click="filterMode = 'theme'"
+          class="cursor-pointer transition-colors duration-200"
+          :class="
+            filterMode === 'theme'
+              ? 'text-white'
+              : 'text-white/50 hover:text-white/80'
+          "
+        >
+          theme
+        </button>
+        /
+        <button
+          @click="filterMode = 'emotion'"
+          class="cursor-pointer transition-colors duration-200"
+          :class="
+            filterMode === 'emotion'
+              ? 'text-white'
+              : 'text-white/50 hover:text-white/80'
+          "
+        >
+          emotion
+        </button>
+      </h3>
+    </section>
     <div
       v-if="selectedEmotion"
       class="mb-8 flex items-center gap-4 bg-white/20 px-6 py-2 rounded-full backdrop-blur-md"
