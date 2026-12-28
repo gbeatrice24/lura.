@@ -29,7 +29,7 @@
   </Teleport>
   <div
     ref="confessionsPageTop"
-    class="min-h-screen w-full flex flex-col items-center text-white"
+    class="min-h-screen w-full flex flex-col items-center text-white scroll-mt-30"
   >
     <div
       class="w-full max-w-5xl mx-auto px-6 pb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:min-h-9"
@@ -126,7 +126,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import ConfessionCard from "./ConfessionCard.vue";
 import { useRouter } from "vue-router";
 
@@ -310,16 +310,21 @@ async function getPosts() {
 
 const confessionsPageTop = ref<HTMLElement | null>(null);
 
-function resetAndFetch() {
+async function scrollToConfessionsTop() {
+  await nextTick();
   confessionsPageTop.value?.scrollIntoView({
     behavior: "smooth",
     block: "start",
   });
+}
+
+async function resetAndFetch() {
   posts.value = [];
   page.value = 1;
   hasMore.value = true;
   errorMessage.value = "";
-  getPosts();
+  await getPosts();
+  await scrollToConfessionsTop();
 }
 
 function handleClick(post: any) {
