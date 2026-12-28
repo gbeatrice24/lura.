@@ -134,6 +134,7 @@ const MOCK_POSTS = [
     content:
       "I still keep the voicemail you left two years ago just so I don't forget what your laugh sounds like.",
     primaryEmotion: "sadness",
+    clusterId: 0,
     createdAt: new Date().toISOString(),
   },
   {
@@ -142,6 +143,7 @@ const MOCK_POSTS = [
     content:
       "I finally set a boundary with my family today and didn't apologize for it. My hands were shaking the whole time, but I feel ten pounds lighter.",
     primaryEmotion: "joy",
+    clusterId: 1,
     createdAt: new Date().toISOString(),
   },
   {
@@ -150,6 +152,7 @@ const MOCK_POSTS = [
     content:
       "Everyone thinks I have my life together because I'm quiet, but I'm mostly just terrified of making the wrong move.",
     primaryEmotion: "fear",
+    clusterId: 2,
     createdAt: new Date().toISOString(),
   },
   {
@@ -158,6 +161,7 @@ const MOCK_POSTS = [
     content:
       "Booked a one-way ticket to a city where I know zero people. First time in years I actually can't wait for Monday.",
     primaryEmotion: "excitement",
+    clusterId: 1,
     createdAt: new Date().toISOString(),
   },
   {
@@ -166,6 +170,52 @@ const MOCK_POSTS = [
     content:
       "I forgave you so I could move on, not because what you did was okay.",
     primaryEmotion: "anger",
+    clusterId: 0,
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: "mock-6",
+    title: "Deleted draft",
+    content:
+      "I typed out a whole birthday message for you, read it back three times, and locked my phone instead.",
+    primaryEmotion: "sadness",
+    clusterId: 0,
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: "mock-7",
+    title: "Fake smile",
+    content:
+      "Sat through a whole meeting nodding politely while someone took credit for the project I stayed up two nights finishing.",
+    primaryEmotion: "anger",
+    clusterId: 2,
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: "mock-8",
+    title: "Quiet morning",
+    content:
+      "Made coffee, sat by the open window, and didn't check my phone for an entire hour. Forgot how peaceful that feels.",
+    primaryEmotion: "joy",
+    clusterId: 1,
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: "mock-9",
+    title: "Playing it safe",
+    content:
+      "I keep putting off applying for the role I actually want because failing feels scarier than staying stuck.",
+    primaryEmotion: "fear",
+    clusterId: 2,
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: "mock-10",
+    title: "Plot twist",
+    content:
+      "Sent an application way out of my league on a whim. Just got the interview invite and my heart hasn't slowed down since.",
+    primaryEmotion: "excitement",
+    clusterId: 1,
     createdAt: new Date().toISOString(),
   },
 ];
@@ -236,7 +286,19 @@ async function getPosts() {
     page.value++;
   } catch (error) {
     console.error("Error loading posts:", error);
-    posts.value = MOCK_POSTS;
+
+    if (selectedEmotion.value) {
+      posts.value = MOCK_POSTS.filter(
+        (post) => post.primaryEmotion === selectedEmotion.value,
+      );
+    } else if (selectedClusterId.value !== null) {
+      posts.value = MOCK_POSTS.filter(
+        (post) => post.clusterId === selectedClusterId.value,
+      );
+    } else {
+      posts.value = MOCK_POSTS;
+    }
+
     hasMore.value = false;
   } finally {
     isLoading.value = false;
