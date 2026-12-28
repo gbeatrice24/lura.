@@ -27,7 +27,10 @@
       </button>
     </div>
   </Teleport>
-  <div class="min-h-screen w-full flex flex-col items-center text-white">
+  <div
+    ref="confessionsPageTop"
+    class="min-h-screen w-full flex flex-col items-center text-white"
+  >
     <div
       class="w-full max-w-5xl mx-auto px-6 pb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:min-h-9"
     >
@@ -305,7 +308,13 @@ async function getPosts() {
   }
 }
 
+const confessionsPageTop = ref<HTMLElement | null>(null);
+
 function resetAndFetch() {
+  confessionsPageTop.value?.scrollIntoView({
+    behavior: "smooth",
+    block: "start",
+  });
   posts.value = [];
   page.value = 1;
   hasMore.value = true;
