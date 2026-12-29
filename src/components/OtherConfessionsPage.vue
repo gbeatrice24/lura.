@@ -36,7 +36,11 @@
     >
       <section class="text-left">
         <h3 class="text-xs md:text-sm text-white/50">
-          hint: press a card to view other posts with the same
+          <span class="hidden sm:inline"
+            >hint: press a card to view other posts with the same
+          </span>
+          <span class="sm:hidden">press card for: </span>
+
           <button
             @click="filterMode = 'theme'"
             class="cursor-pointer transition-colors duration-200"
@@ -84,10 +88,11 @@
 
         <button
           type="button"
-          @click="clearFilter"
+          @click="clearFilter()"
           class="text-sm text-white/80 font-semibold px-1 py-1 rounded-full hover:text-white transition cursor-pointer"
         >
-          cancel
+          <span class="hidden sm:inline">cancel</span>
+          <span class="sm:hidden">&times;</span>
         </button>
       </div>
 
@@ -104,6 +109,7 @@
         <ConfessionCard
           v-for="post in col"
           :key="post._id || post.id"
+          :data-post-id="getPostId(post)"
           :post="post"
           @click="handleClick(post)"
         />
@@ -245,7 +251,7 @@ const hasActiveFilter = computed(
 watch(filterMode, () => {
   errorMessage.value = "";
   if (hasActiveFilter.value) {
-    clearFilter();
+    clearFilter(false);
   }
 });
 
@@ -327,21 +333,44 @@ async function resetAndFetch() {
   await scrollToConfessionsTop();
 }
 
+const lastClickedPostId = ref<string | null>(null);
+const unfilteredPosts = ref<{
+  posts: any[];
+  page: number;
+  hasMore: boolean;
+} | null>(null);
+
+function getPostId(post: any): string {
+  return String(post._id ?? post.id ?? "");
+}
+
+function saveUnfilteredPosts(post: any) {
+  if (hasActiveFilter.value) return;
+
+  unfilteredPosts.value = {
+    posts: [...posts.value],
+    page: page.value,
+    hasMore: hasMore.value,
+  };
+  lastClickedPostId.value = post ? getPostId(post) : null;
+}
+
 function handleClick(post: any) {
   if (filterMode.value === "emotion") {
-    filterByEmotion(post.primaryEmotion);
+    filterByEmotion(post.primaryEmotion, post);
   } else {
     filterByTheme(post);
   }
 }
 
-function filterByEmotion(emotion?: string) {
+function filterByEmotion(emotion: string, post: any) {
   if (!emotion) return;
   if (selectedEmotion.value === emotion) {
     errorMessage.value = "";
     return;
   }
 
+  saveUnfilteredPosts(post);
   selectedClusterId.value = null;
   selectedThemeTitle.value = null;
   selectedEmotion.value = emotion;
@@ -362,16 +391,42 @@ function filterByTheme(post: any) {
     return;
   }
 
+  saveUnfilteredPosts(post);
   selectedEmotion.value = null;
   selectedClusterId.value = clusterId;
   selectedThemeTitle.value = post.title;
   resetAndFetch();
 }
 
-function clearFilter() {
+async function clearFilter(scrollToCard = true) {
   selectedEmotion.value = null;
   selectedClusterId.value = null;
   selectedThemeTitle.value = null;
+  errorMessage.value = "";
+
+  if (unfilteredPosts.value) {
+    posts.value = unfilteredPosts.value.posts;
+    page.value = unfilteredPosts.value.page;
+    hasMore.value = unfilteredPosts.value.hasMore;
+    unfilteredPosts.value = null;
+
+    const targetId = lastClickedPostId.value;
+    lastClickedPostId.value = null;
+
+    if (scrollToCard && targetId) {
+      await nextTick();
+      const card = confessionsPageTop.value?.querySelector(
+        `[data-post-id="${CSS.escape(targetId)}"]`,
+      );
+      card?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }
+    return;
+  }
+
+  lastClickedPostId.value = null;
   resetAndFetch();
 }
 
