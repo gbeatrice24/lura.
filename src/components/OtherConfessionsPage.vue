@@ -32,7 +32,7 @@
     class="min-h-screen w-full flex flex-col items-center text-white scroll-mt-30"
   >
     <div
-      class="w-full max-w-5xl mx-auto px-6 pb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:min-h-9"
+      class="w-full max-w-5xl mx-auto px-6 pb-2 flex items-center justify-between gap-3 min-h-9"
     >
       <section class="text-left">
         <h3 class="text-xs md:text-sm text-white/50">
