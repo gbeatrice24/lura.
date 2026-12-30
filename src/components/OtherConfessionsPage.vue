@@ -1,30 +1,112 @@
 <template>
   <Teleport to="body">
-    <div class="fixed top-5 right-4 md:top-6 md:right-6 z-50 flex items-center">
-      <div v-if="isLoggedIn" class="flex items-center gap-2 md:gap-4">
-        <span class="hidden md:inlnie text-white/80 font-medium text-sm">
-          Hello,
-        </span>
-        <span class="font-bold text-white">
-          {{ currentUsername }}
-        </span>
-
-        <button
-          @click="logout"
-          class="text-xs md:text-sm cursor-pointer bg-white/10 hover:bg-white/20 text-white px-5 py-2.5 rounded-full backdrop-blur-md transition"
+    <div
+      class="fixed top-5 right-4 md:top-6 md:right-6 z-50 flex items-center gap-2 md:gap-4 max-w-[calc(100vw-2rem)]"
+    >
+      <div
+        class="fixed bottom-6 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none sm:static sm:px-0 sm:block"
+      >
+        <Transition
+          enter-active-class="transition duration-200 ease-out"
+          enter-from-class="opacity-0 translate-y-2 sm:-translate-y-2"
+          enter-to-class="opacity-100 translate-y-0"
+          leave-active-class="transition duration-150 ease-in"
+          leave-from-class="opacity-100 translate-y-0"
+          leave-to-class="opacity-0 translate-y-2 sm:-translate-y-2"
         >
-          Logout
-        </button>
+          <div
+            v-if="isFilterInHeader"
+            class="pointer-events-auto flex items-center gap-2.5 sm:gap-3 bg-black/50 sm:bg-white/10 backdrop-blur-md border border-white/15 px-4 py-2.5 sm:px-3 sm:py-2 rounded-full text-xs md:text-sm max-w-full shadow-lg sm:shadow-none"
+          >
+            <div
+              class="flex items-center gap-1 text-white/50 shrink-0 whitespace-nowrap"
+            >
+              <button
+                type="button"
+                @click="filterMode = 'theme'"
+                class="cursor-pointer transition-colors duration-200"
+                :class="
+                  filterMode === 'theme'
+                    ? 'text-white'
+                    : 'text-white/50 hover:text-white/80'
+                "
+              >
+                theme
+              </button>
+              <span>/</span>
+              <button
+                type="button"
+                @click="filterMode = 'emotion'"
+                class="cursor-pointer transition-colors duration-200"
+                :class="
+                  filterMode === 'emotion'
+                    ? 'text-white'
+                    : 'text-white/50 hover:text-white/80'
+                "
+              >
+                emotion
+              </button>
+            </div>
+
+            <template v-if="hasActiveFilter">
+              <span class="h-3.5 w-px bg-white/20 shrink-0"></span>
+
+              <div class="flex items-center gap-1.5 text-gray-300 min-w-0">
+                <div
+                  :style="{
+                    '--glow': selectedEmotion
+                      ? `var(--color-${selectedEmotion})`
+                      : '#c0d1c9',
+                  }"
+                  class="w-[7px] aspect-square rounded-full shrink-0 bg-[var(--glow)] shadow-[0_0_5px_1px_var(--glow)]"
+                ></div>
+                <span v-if="selectedEmotion" class="hidden sm:inline">
+                  {{ selectedEmotion }}
+                </span>
+                <span v-else class="max-w-[75px] sm:max-w-[140px] truncate">
+                  {{ selectedThemeTitle }}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                @click="clearFilter()"
+                aria-label="Clear filter"
+                class="shrink-0 flex items-center text-white/80 hover:text-white font-semibold leading-none text-base cursor-pointer transition"
+              >
+                &times;
+              </button>
+            </template>
+          </div>
+        </Transition>
       </div>
 
-      <button
-        v-else
-        @click="goToAuth"
-        class="text-xs md:text-sm md:bg-white text-darkgreen font-semibold px-5 py-2.5 rounded-full hover:bg-gray-100 hover:shadow-[0_0_15px_rgba(255,255,255,0.6)] transition duration-600 cursor-pointer"
-      >
-        <img src="../assets/ProfileIcon.svg" class="w-5 h-5 md:hidden" />
-        <span class="hidden md:inline">Signup</span>
-      </button>
+      <div class="flex items-center shrink-0">
+        <div v-if="isLoggedIn" class="flex items-center gap-2 md:gap-4">
+          <span class="hidden md:inlnie text-white/80 font-medium text-sm">
+            Hello,
+          </span>
+          <span class="font-bold text-white">
+            {{ currentUsername }}
+          </span>
+
+          <button
+            @click="logout"
+            class="text-xs md:text-sm cursor-pointer bg-white/10 hover:bg-white/20 text-white px-5 py-2.5 rounded-full backdrop-blur-md transition"
+          >
+            Logout
+          </button>
+        </div>
+
+        <button
+          v-else
+          @click="goToAuth"
+          class="text-xs md:text-sm md:bg-white text-darkgreen font-semibold px-5 py-2.5 rounded-full hover:bg-gray-100 hover:shadow-[0_0_15px_rgba(255,255,255,0.6)] transition duration-600 cursor-pointer"
+        >
+          <img src="../assets/ProfileIcon.svg" class="w-5 h-5 md:hidden" />
+          <span class="hidden md:inline">Signup</span>
+        </button>
+      </div>
     </div>
   </Teleport>
   <div
@@ -32,7 +114,11 @@
     class="min-h-screen w-full flex flex-col items-center text-white scroll-mt-30"
   >
     <div
-      class="w-full max-w-5xl mx-auto px-6 pb-2 flex items-center justify-between gap-3 min-h-9"
+      ref="filterBar"
+      class="w-full max-w-5xl mx-auto px-6 pb-2 flex items-center justify-between gap-3 min-h-9 transition-opacity duration-150"
+      :class="
+        isFilterInHeader ? 'opacity-0 pointer-events-none' : 'opacity-100'
+      "
     >
       <section class="text-left">
         <h3 class="text-xs md:text-sm text-white/50">
@@ -168,6 +254,10 @@ const columnCount = ref(5);
 const loadMoreTrigger = ref<HTMLElement | null>(null);
 let observer: IntersectionObserver | null = null;
 const FETCH_LIMIT = 10;
+
+const filterBar = ref<HTMLElement | null>(null);
+const isFilterInHeader = ref(false);
+let filterBarObserver: IntersectionObserver | null = null;
 
 const isLoggedIn = ref(false);
 const currentUsername = ref("");
@@ -388,6 +478,24 @@ onMounted(() => {
     isLoggedIn.value = true;
     currentUsername.value = username;
   }
+
+  filterBarObserver = new IntersectionObserver(
+    (entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      const rootTop = entry.rootBounds?.top ?? 0;
+      isFilterInHeader.value =
+        !entry.isIntersecting && entry.boundingClientRect.top < rootTop;
+    },
+    {
+      rootMargin: "-72px 0px 0px 0px",
+      threshold: 0,
+    },
+  );
+
+  if (filterBar.value) {
+    filterBarObserver.observe(filterBar.value);
+  }
 });
 
 const goToAuth = () => {
@@ -406,5 +514,7 @@ onUnmounted(() => {
   if (observer && loadMoreTrigger.value) {
     observer.unobserve(loadMoreTrigger.value);
   }
+
+  filterBarObserver?.disconnect();
 });
 </script>
